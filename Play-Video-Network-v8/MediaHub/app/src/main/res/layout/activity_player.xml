@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000"
+    android:clickable="true">
+
+    <org.videolan.libvlc.util.VLCVideoLayout
+        android:id="@+id/video_layout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <FrameLayout
+        android:id="@+id/overlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|right"
+            android:layout_marginTop="8dp"
+            android:layout_marginRight="8dp"
+            android:background="#99000000"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            android:textColor="#FF8800"
+            android:textSize="12sp" />
+
+        <LinearLayout
+            android:id="@+id/bottom_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginLeft="48dp"
+            android:layout_marginRight="48dp"
+            android:layout_marginBottom="20dp"
+            android:orientation="vertical"
+            android:background="@drawable/panel_bg"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="10dp">
+
+            <!-- row 1: name | index | speed -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/title"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:singleLine="true"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/t_index"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/btn_speed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/focus_selector"
+                    android:focusable="true"
+                    android:clickable="true"
+                    android:padding="4dp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- row 2: buttons (all weight=1 so they always fit the screen) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="6dp">
+
+                <ImageButton android:id="@+id/btn_prev" style="@style/IconBtn" android:src="@drawable/ic_prev" />
+                <ImageButton android:id="@+id/btn_rew" style="@style/IconBtn" android:src="@drawable/ic_rew" />
+                <ImageButton android:id="@+id/btn_play" style="@style/IconBtn" android:src="@drawable/ic_pause" />
+                <ImageButton android:id="@+id/btn_ff" style="@style/IconBtn" android:src="@drawable/ic_ff" />
+                <ImageButton android:id="@+id/btn_next" style="@style/IconBtn" android:src="@drawable/ic_next" />
+                <ImageButton android:id="@+id/btn_jump" style="@style/IconBtn" android:src="@drawable/ic_next_time" />
+                <ImageButton android:id="@+id/btn_channels" style="@style/IconBtn" android:src="@drawable/ic_list" />
+                <ImageButton android:id="@+id/btn_info" style="@style/IconBtn" android:src="@drawable/ic_info" />
+                <ImageButton android:id="@+id/btn_settings" style="@style/IconBtn" android:src="@drawable/ic_gear" />
+                <ImageButton android:id="@+id/btn_sub" style="@style/IconBtn" android:src="@drawable/ic_sub" />
+                <ImageButton android:id="@+id/btn_ab" style="@style/IconBtn" android:src="@drawable/ic_ab" />
+                <ImageButton android:id="@+id/btn_next_time" style="@style/IconBtn" android:src="@drawable/ic_clock" />
+                <ImageButton android:id="@+id/btn_decoder" style="@style/IconBtn" android:src="@drawable/ic_decoder" />
+                <ImageButton android:id="@+id/btn_aspect" style="@style/IconBtn" android:src="@drawable/ic_aspect" />
+            </LinearLayout>
+
+            <!-- row 3: time | seek bar | total -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingTop="6dp">
+
+                <TextView
+                    android:id="@+id/t_now"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:maxLines="1" />
+
+                <SeekBar
+                    android:id="@+id/seek"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:max="100"
+                    android:focusable="true"
+                    android:progressDrawable="@drawable/seek_progress"
+                    android:thumb="@drawable/seek_thumb"
+                    android:paddingLeft="12dp"
+                    android:paddingRight="12dp" />
+
+                <TextView
+                    android:id="@+id/t_tot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="13sp"
+                    android:maxLines="1" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

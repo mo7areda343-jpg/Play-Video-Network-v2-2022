@@ -1,0 +1,50 @@
+apply plugin: 'com.android.application'
+
+// version comes from the GitHub workflow (tag v1.2 -> 1.2); local builds use 0.0.0
+def vName = project.findProperty('appVersionName') ?: '0.0.0'
+def vCode = (project.findProperty('appVersionCode') ?: '1').toInteger()
+// repository the app checks for updates (the workflow passes ${{ github.repository }}; editable later in the app Settings)
+def repo = project.findProperty('appRepo') ?: 'mo7areda343-jpg/Play-Video-Network'
+
+android {
+    compileSdkVersion 33
+    defaultConfig {
+        applicationId "com.example.mediahub"
+        minSdkVersion 17
+        targetSdkVersion 18      // no runtime permissions on Android 4.3
+        versionCode vCode
+        versionName vName
+        ndk { abiFilters 'armeabi-v7a' }   // Cortex-A9 box
+        buildConfigField 'String', 'DEFAULT_REPO', "\"${repo}\""
+    }
+
+    buildFeatures { buildConfig true }
+
+    // One fixed key for every build: Android only installs an update over the app if the signature is identical.
+    signingConfigs {
+        shared {
+            storeFile file('../keystore/mediahub.p12')
+            storeType 'pkcs12'
+            storePassword 'mediahub'
+            keyAlias 'mediahub'
+            keyPassword 'mediahub'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.shared }
+        release {
+            signingConfig signingConfigs.shared
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lintOptions { abortOnError false }
+}
+
+dependencies {
+    implementation 'org.videolan.android:libvlc-all:3.6.0'
+}
